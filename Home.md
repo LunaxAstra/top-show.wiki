@@ -1,5 +1,9 @@
 Welcome to the top-show wiki!
 
+# What is it
+top-show.py is script that will show you the top running tasks on a Windows machine.
+I created it so that when I am at work, I can monitor what my kids are doing when they should be working on homework on their computers.
+
 # How to use it
 
 ## On Local Windows Machine
@@ -23,3 +27,9 @@ Welcome to the top-show wiki!
 3. Put the tasks.sh command on the kids machine.
 4. Run it like this from your work machine \
 `ssh myHomeUserName@MyHomeGatewayMachine ssh myUsernameOnKidsMachine@MyKidsMachineAsSeenFromHome ./tasks.sh | python.exe "C:\mybin\top.py"`
+
+## Continuous Monitoring
+1. I am using cygwin, but I bet this works with Linux on Windows.
+2. I put the ssh command that runs python as shown above into a bat file, called something like `kid1.sh`.
+3. Then I do this to run it once every 1 minute (60 seconds) - I run this in a bash shell: \
+`while true ; do cls ; date ; ./kid1.sh ; sleep 60 ; done`
